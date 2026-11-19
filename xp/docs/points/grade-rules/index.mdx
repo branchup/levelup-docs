@@ -67,12 +67,17 @@ The above tutorial can be restored in a Moodle course using this [backup file](.
 
 :::
 
+## Hidden grades
+
+Grade rules apply to hidden grades. You can use a calculated grade to award XP while keeping it hidden in the gradebook. You can also award XP from a category or course total that includes hidden grades.
+
+Students can sometimes work out a hidden grade from the points they receive. If this is a concern, exclude the hidden grade and any calculated grades or totals that use it from your grade rules.
+
 ## Important notes
 
 - Negative grades are not supported as points cannot be taken away from students.
 - Grade rewards are not retroactive, points are awarded when students are being graded.
-- Points will be awarded even when the grade is currently hidden to the student. You should be wary of this when creating grade rules if you are concerned that students could infer their grades from the points they receive.
 - Only the grades published to the gradebook are supported.
 - The cheat guard never blocks grade rewards.
-- The plugin's _Log_ page displays the points awarded, and the grade item from which the reward originated.
-- Since _Level Up XP+ 1.11_, the grades are rounded to their nearest integer, whereby a grade of 20.51 will award 21 points, and a grade of 20.49 will award 20 points. Prior to this version, the grades were always rounded down which sometimes lead to points being 1 point less than the grade due to floating point inaccuracies.
+- The logs display the points awarded, and the grade item from which the reward originated.
+- The grades are rounded to their nearest integer, whereby a grade of 20.51 will award 21 points, and a grade of 20.49 will award 20 points.
