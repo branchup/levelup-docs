@@ -7,63 +7,74 @@ slug: /how-to/grade-based-rewards
 # Grade rules
 
 import RequiresXpPlus from '@site/src/components/RequiresXpPlus';
+import Screenshot from '@site/src/components/Screenshot';
+import XpRulesPageLocation from '@site/src/components/XpRulesPageLocation';
 
 <RequiresXpPlus />
 
-The grade rules allow educators to award points equal to the grades learners receive.
+Use grade rules to award points based on students’ grades.
 
-## How does this work?
+## How grade rules work
 
-The plugin will observe events associated with grades being updated, when those occur, they will be compared to the conditions that have been defined by educators. When the conditions are met, the student will be awarded points equal to the grade, whereby a grade of 5 out of 10, and a grade of 5 out of 100 both award 5 points.
+When a grade changes, XP checks it against your grade rules. If the grade meets the conditions, the student earns points based on the grade value. A grade of `5` out of `10` and a grade of `5` out of `100` both give `5` points.
 
-When a grade changes after a reward for this grade was already awarded, the next reward will be adjusted. When the next grade is lower, nothing happens as we never take points away from students. When the next grade is higher, we award points equal to the difference. This means that students always get a total reward equal to their best recorded grade.
+If a grade goes down, the student keeps the points already awarded. If the grade goes above the highest grade already rewarded for that item, XP awards points for the difference.
 
-Example: Alice submits an assignment, and receives the mark of 40/100. In _Level Up XP_, Alice receives 40 points for her grade. Alice then reattempts her assignment, but this time her grade is lowered to 25/100. Alice's points in _Level Up XP_ do not change. For her final attempt, Alice scores 60/100, she earns 20 additional points, her total of points earned is 60.
+Alice gets `40` out of `100` on an assignment and earns `40` points. On her second attempt, she gets `25` out of `100` and keeps her `40` points. On her third attempt, she gets `60` out of `100` and earns `20` more points, for a total of `60`.
 
 ## Gamification considerations
 
-Performance-based rewards can introduce a negative effect, especially for students experiencing difficulties, as students may feel that they are being penalised instead of being rewarded. When misused, they can compromise the effectiveness of gamification and only act as a boost for already well-performing students. We advise that you scarcely use grade rewards, and use them in a context where all students can achieve the maximum score such as quizzes with unlimited attempts, or greatly limit the amount of points that they contribute to.
+Students can feel penalised when they earn fewer points for their grades, especially if they have difficulty with the course. Grade rewards can make gamification less effective if they mainly benefit students who already get high grades.
+
+Use grade rules for a small number of activities. Choose activities where all students can earn the maximum grade, such as quizzes with unlimited attempts. Another option is to track grade items with a low maximum grade. This limits the points students can earn from each item.
 
 ## Creating grade rules
 
-In this example, we will be creating a rule that rewards students for taking a single assignment, and for taking any quiz (except for one). Our course is set-up like this:
+In this example, students earn points for grades from the self-assessment quizzes and the extra credit assignment. The course has these grade items.
 
-- 5x quizzes, used for self-assessment, with unlimited attempts with maximum grade of 100.
-- 1x quiz, used as final exam, with a single attempt and a maximum grade of 100.
-- 1x assignment, used as extra credit, with a maximum grade of 10.
-- The course total is 100, as it excludes the grades from our 5 self-assessment quizzes.
+- Five self-assessment quizzes with unlimited attempts and a maximum grade of `100` each.
+- A final exam quiz with one attempt and a maximum grade of `100`.
+- An extra credit assignment with a maximum grade of `10`.
+- A course total of `100` that excludes the self-assessment quiz grades.
 
-We want our students to be rewarded for taking the self-assessment quizzes, and the extra credit assignment. We do not want them to earn points for any other grades they may receive, including the _final exam_ one.
+1. Open the rules page in the Level Up XP block.
 
-Navigate to the block's **rules page**.
+   <XpRulesPageLocation />
 
-import XpRulesPageLocation from '@site/src/components/XpRulesPageLocation';
+2. Set the top condition to **ALL of the conditions are true**.
+3. Add a **Set of conditions** directly under the top condition.
+4. Set the first group to **ANY of the conditions are true**.
+5. Add a second **Set of conditions** directly under the top condition.
+6. Set the second group to **NONE of the conditions are true**.
 
-<XpRulesPageLocation />
+   <Screenshot img={require('./rule-grades-empty-conditions.png')}>
+     The top condition contains two empty groups.
+   </Screenshot>
 
-Start by adding two **Set of conditions**, the first one is set to _ANY of the conditions are true_, and the second one is set to _NONE of the conditions are true_. Then update the **top condition** to _ALL of the conditions are true_, this tells the plugin that both sets of conditions must be true for the grade rewards to apply.
+7. In the first group, add a **Grade type** condition.
+8. Select **Quiz** for the grade type.
 
-![Screenshots](rule-grades-empty-conditions.png)
+   <Screenshot img={require('./rule-grades-quiz.png')}>
+     The first group matches grades from quizzes.
+   </Screenshot>
 
-In the "ANY" condition group, add a new **Grade type** condition and set it to **Quiz**. This means that any grades received in quizzes will apply. At this point, this would still award points for taking our _Final Exam_ quiz, we will sort it out later.
+9. In the first group, add a **Specific grade item** condition.
+10. Select **Extra credit assignment** for the grade item.
 
-![Screenshots](rule-grades-quiz.png)
+    <Screenshot img={require('./rule-grades-extra-credit.png')}>
+      The first group matches grades from quizzes or the extra credit assignment.
+    </Screenshot>
 
-Still in the "ANY" condition group, add a new **Specific grade item** condition, and select the **Extra credit** assignment activity.
+11. In the second group, add a **Specific grade item** condition.
+12. Select **Final exam** for the grade item.
 
-![Screenshots](rule-grades-extra-credit.png)
-
-Together, these two conditions say that when a grade is received in any quiz, or in the assignment activity called _Extra credit assignment_, a grade reward will be awarded.
-
-The final step is now to exclude the _Final exam_ quiz from the rewards, to do this add a **Specific grade item** condition in the "NONE" condition set. The entire rule block should now look like this:
-
-![Screenshots](rule-grades-all.png)
-
-That's it, our students will now be rewarded for taking our self-assessment quizzes, and the extra credit activity, but they won't receive points for taking the final exam.
+    <Screenshot img={require('./rule-grades-all.png')}>
+      The complete rule awards points for grades from the self-assessment quizzes and the extra credit assignment.
+    </Screenshot>
 
 :::tip
 
-The above tutorial can be restored in a Moodle course using this [backup file](./backup-grades-demo.mbz).
+To try this example, restore the [course backup](./backup-grades-demo.mbz) in Moodle.
 
 :::
 
