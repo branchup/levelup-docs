@@ -1,0 +1,20 @@
+import ReleaseDate from '@site/src/components/release-notes/ReleaseDate';
+
+<ReleaseDate>December 3, 2026</ReleaseDate>
+
+<h3>Bug fixes 🐛</h3>
+
+- Invalid use of the level name shortcode could prevent pages from loading.
+- Changes to a course's default action rules now keep the existing award limits.
+- Courses restored on the same site now keep their connection to default action rules.
+- Privacy API exports now include log data used to track rule limits.
+- Privacy API exports now include users who have logs but no points.
+- Team leaderboards sorted by progress could give a higher rank to teams with fewer points when progress was equal. (XP+)
+- Notifications for manually awarded points could show an incorrect number of points. (XP+)
+- The team leaderboard shortcode from a course did not work outside that course. (XP+)
+- AI clients with manual configurations could fail to connect. (XP+)
+- Disabled drops now stay disabled when restored. (XP+)
+- Courses restored on another site could link a level to an unrelated badge. (XP+)
+- CSV points imports now reject users whose email address matches more than one account. (XP+)
+- Deleted users could cause problems with CSV points imports when an email address was reused. (XP+)
+- This release includes other bug fixes and security improvements.
